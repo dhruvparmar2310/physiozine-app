@@ -2,6 +2,7 @@
   "expo": {
     "name": "physiozine-app",
     "slug": "physiozine-app",
+    "scheme": "physiozine",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,6 +20,8 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "platforms": ["ios", "android"],
+    "plugins": ["expo-router", "expo-status-bar"]
   }
 }
