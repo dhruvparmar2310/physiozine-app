@@ -3,7 +3,8 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { brand } from '../constants/theme';
+import Mesh from '../components/Mesh';
+import { gradients } from '../constants/theme';
 import { useTheme } from '../hooks/useTheme';
 import { boardMembers } from '../services/contentService';
 
@@ -11,7 +12,7 @@ function Member({ member }) {
   const { colors, fonts, shadow } = useTheme();
   return (
     <View style={[styles.member, shadow, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <LinearGradient colors={[brand.accent, brand.primary, brand.primaryDark]} style={styles.ring}>
+      <LinearGradient colors={gradients.aurora} style={styles.ring}>
         <Image source={member.image} style={[styles.photo, { borderColor: colors.surface, backgroundColor: colors.placeholder }]} contentFit="cover" transition={250} />
       </LinearGradient>
       <View style={styles.text}>
@@ -20,7 +21,7 @@ function Member({ member }) {
             {member.group.replace(/([a-z])([A-Z])/g, '$1 $2').toUpperCase()}
           </Text>
         </View>
-        <Text style={{ fontFamily: fonts.extrabold, fontSize: 16.5, color: colors.text }}>{member.title}</Text>
+        <Text style={{ fontFamily: fonts.extrabold, textTransform: 'uppercase', fontSize: 22, color: colors.text }}>{member.title}</Text>
         {!!member.education && <Text style={{ fontFamily: fonts.medium, fontSize: 12, lineHeight: 18, color: colors.muted }}>{member.education}</Text>}
         {!!member.subtitle && member.subtitle !== member.education && (
           <Text style={{ fontFamily: fonts.regular, fontSize: 12, lineHeight: 18, color: colors.muted }}>{member.subtitle}</Text>
@@ -37,19 +38,21 @@ export default function BoardScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Mesh height={300} />
     <FlatList
       data={boardMembers}
       keyExtractor={(member) => member.id}
       renderItem={({ item }) => <Member member={item} />}
       showsVerticalScrollIndicator={false}
-      style={{ backgroundColor: colors.background }}
       contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 4, paddingBottom: insets.bottom + 40 }}
     />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  member: { flexDirection: 'row', gap: 16, padding: 16, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, marginBottom: 14, alignItems: 'flex-start' },
+  member: { flexDirection: 'row', gap: 16, padding: 16, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, marginBottom: 10, alignItems: 'flex-start' },
   ring: { width: 84, height: 84, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
   photo: { width: 76, height: 76, borderRadius: 38, borderWidth: 3 },
   text: { flex: 1, gap: 3 },

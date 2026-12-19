@@ -1,10 +1,11 @@
+import Mesh from '../../../components/Mesh';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { brand, DOCK_SPACE, glow } from '../../../constants/theme';
+import { brand, DOCK_SPACE, glow, display, gradients } from '../../../constants/theme';
 import { success, tap } from '../../../hooks/useHaptics';
 import { useTheme } from '../../../hooks/useTheme';
 
@@ -98,8 +99,10 @@ export default function ClinicalToolsScreen() {
       : 'Severe (high irritability)';
 
   return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Mesh />
     <ScrollView
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{ flex: 1 }}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
         paddingTop: insets.top + 14,
@@ -147,7 +150,7 @@ export default function ClinicalToolsScreen() {
             <Ionicons name="remove" size={22} color={colors.primary} />
           </Pressable>
           <View style={{ alignItems: 'center' }}>
-            <Text style={{ fontFamily: fonts.extrabold, fontSize: 34, color: colors.primary }}>{angle}°</Text>
+            <Text style={{ fontFamily: fonts.extrabold, textTransform: 'uppercase', fontSize: 46, color: colors.primary }}>{angle}°</Text>
             <Text style={{ fontFamily: fonts.semibold, fontSize: 11.5, color: colors.muted }}>
               {romPct}% of {joint.max}° scale · Typical ~{joint.typical}°
             </Text>
@@ -166,7 +169,7 @@ export default function ClinicalToolsScreen() {
       </Text>
       <View style={[styles.card, shadow, { backgroundColor: colors.surface, borderColor: colors.border, padding: 16 }]}>
         <View style={styles.painHeader}>
-          <Text style={{ fontFamily: fonts.extrabold, fontSize: 26, color: colors.text }}>{painScore}/10</Text>
+          <Text style={{ fontFamily: fonts.extrabold, textTransform: 'uppercase', fontSize: 35, color: colors.text }}>{painScore}/10</Text>
           <View style={[styles.badge, { backgroundColor: colors.chip }]}>
             <Text style={{ fontFamily: fonts.bold, fontSize: 11.5, color: colors.primary }}>{painLabel}</Text>
           </View>
@@ -194,7 +197,7 @@ export default function ClinicalToolsScreen() {
 
         <Pressable onPress={saveSnapshot} style={{ marginTop: 14 }}>
           <LinearGradient
-            colors={[brand.primary, brand.primaryDark]}
+            colors={gradients.aurora}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={[styles.saveBtn, glow]}
@@ -283,12 +286,13 @@ export default function ClinicalToolsScreen() {
         </View>
       </View>
     </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   eyebrow: { fontSize: 11, letterSpacing: 1.4, marginBottom: 4 },
-  title: { fontSize: 28, letterSpacing: -0.6, marginBottom: 8 },
+  title: { ...display(44), marginBottom: 8 },
   sectionTitle: { fontSize: 11, letterSpacing: 1.6, marginTop: 22, marginBottom: 10, marginLeft: 4 },
   card: { borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   jointRow: { gap: 8, padding: 14, paddingBottom: 6 },

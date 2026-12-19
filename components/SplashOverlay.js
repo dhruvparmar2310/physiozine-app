@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeOut } from 'react-native-reanimated';
 
-import { brand, fonts } from '../constants/theme';
+import { brand, fonts, display, gradients } from '../constants/theme';
 
 export default function SplashOverlay({ duration = 1100, onFinish }) {
   const [visible, setVisible] = useState(true);
@@ -22,18 +22,18 @@ export default function SplashOverlay({ duration = 1100, onFinish }) {
   return (
     <Animated.View exiting={FadeOut.duration(260)} style={styles.root} pointerEvents="auto">
       <LinearGradient
-        colors={[brand.ink, brand.deep, brand.primaryDark, brand.primary]}
+        colors={[...gradients.night, brand.primary]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.fill}
       >
         <View style={styles.orb} />
         <View style={styles.mark}>
-          <Ionicons name="medical" size={40} color={brand.primaryDark} />
+          <Ionicons name="medical" size={40} color="#fff" />
         </View>
         <Text style={[styles.brandName, { fontFamily: fonts.extrabold }]}>PhysioZine</Text>
         <Text style={[styles.subBrand, { fontFamily: fonts.semibold }]}>
-          PHYSIOZINE · IJOPT · IJMAHP
+          Clinical science · Modern physiotherapy
         </Text>
       </LinearGradient>
     </Animated.View>
@@ -62,20 +62,21 @@ const styles = StyleSheet.create({
     width: 84,
     height: 84,
     borderRadius: 28,
-    backgroundColor: brand.primaryLight,
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.4)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 18,
   },
   brandName: {
-    fontSize: 30,
+    ...display(64),
     color: '#fff',
-    letterSpacing: -0.6,
   },
   subBrand: {
     fontSize: 11.5,
-    letterSpacing: 1.8,
-    color: brand.primaryLight,
+    letterSpacing: 0.4,
+    color: '#fff',
     marginTop: 8,
     opacity: 0.9,
   },

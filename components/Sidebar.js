@@ -1,11 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { brand, fonts } from '../constants/theme';
+import Mesh from './Mesh';
 import { journals, links, socials } from '../data/site';
 import { tap } from '../hooks/useHaptics';
 import { useProfile } from '../hooks/useProfile';
@@ -16,24 +16,28 @@ import Avatar from './Avatar';
 const soft = 'rgba(255,255,255,0.08)';
 
 function Row({ icon, label, onPress, trailing = 'chevron-forward', danger }) {
+  const { colors } = useTheme();
   return (
     <Pressable
       onPress={() => {
         tap();
         onPress();
       }}
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: soft }]}
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.chip }]}
     >
-      <View style={[styles.rowIcon, danger && { backgroundColor: 'rgba(255,107,98,0.16)' }]}>
-        <Ionicons name={icon} size={18} color={danger ? '#FF8A82' : brand.accent} />
+      <View style={[styles.rowIcon, { backgroundColor: danger ? 'rgba(214,69,61,0.14)' : colors.chip }]}>
+        <Ionicons name={icon} size={18} color={danger ? colors.danger : colors.accent} />
       </View>
-      <Text style={[styles.rowLabel, danger && { color: '#FF8A82' }]}>{label}</Text>
-      {trailing && <Ionicons name={trailing} size={15} color="rgba(255,255,255,0.35)" />}
+      <Text style={[styles.rowLabel, { color: danger ? colors.danger : colors.text }]}>{label}</Text>
+      {trailing && <Ionicons name={trailing} size={15} color={colors.muted} />}
     </Pressable>
   );
 }
 
-const Group = ({ title }) => <Text style={styles.group}>{title}</Text>;
+const Group = ({ title }) => {
+  const { colors } = useTheme();
+  return <Text style={[styles.group, { color: colors.muted }]}>{title}</Text>;
+};
 
 const MODES = [
   { id: 'system', icon: 'phone-portrait-outline', label: 'Auto' },
@@ -43,7 +47,7 @@ const MODES = [
 
 export default function Sidebar({ navigation }) {
   const { name, email, avatar, initials, isGuest, isMember } = useProfile();
-  const { mode, setMode } = useTheme();
+  const { mode, setMode, colors } = useTheme();
 
   const close = () => navigation.closeDrawer();
   const go = (path) => {
@@ -59,32 +63,32 @@ export default function Sidebar({ navigation }) {
   const open = (url) => Linking.openURL(url).catch(() => Alert.alert('Could not open link'));
 
   return (
-    <LinearGradient colors={['#021B2E', brand.deep, '#00406B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ flex: 1 }}>
-      <View style={styles.glow} pointerEvents="none" />
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <Mesh height={360} />
       <SafeAreaView style={{ flex: 1 }}>
         {isMember ? (
           <Pressable style={styles.profile} onPress={() => push('/profile')} accessibilityRole="button">
             <Avatar uri={avatar} initials={initials} size={68} />
             <View style={{ flex: 1 }}>
-              <Text style={styles.name} numberOfLines={1}>{name}</Text>
-              <Text style={styles.email} numberOfLines={1}>{email}</Text>
-              <View style={styles.editChip}>
-                <Ionicons name="create-outline" size={12} color={brand.deep} />
-                <Text style={styles.editText}>Edit profile</Text>
+              <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>{name}</Text>
+              <Text style={[styles.email, { color: colors.muted }]} numberOfLines={1}>{email}</Text>
+              <View style={[styles.editChip, { backgroundColor: colors.chip }]}>
+                <Ionicons name="create-outline" size={12} color={colors.accent} />
+                <Text style={[styles.editText, { color: colors.accent }]}>Edit profile</Text>
               </View>
             </View>
           </Pressable>
         ) : (
           <Pressable style={styles.profile} onPress={() => push('/login')} accessibilityRole="button">
-            <View style={styles.guestBadge}>
-              <Ionicons name="shield-outline" size={28} color={brand.primaryLight} />
+            <View style={[styles.guestBadge, { backgroundColor: colors.chip }]}>
+              <Ionicons name="shield-outline" size={28} color={colors.primary} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.name} numberOfLines={1}>Public Guest Mode</Text>
-              <Text style={styles.email} numberOfLines={1}>Sign in to unlock member features</Text>
-              <View style={styles.editChip}>
-                <Ionicons name="log-in-outline" size={12} color={brand.deep} />
-                <Text style={styles.editText}>Sign in</Text>
+              <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>Public Guest Mode</Text>
+              <Text style={[styles.email, { color: colors.muted }]} numberOfLines={1}>Sign in to unlock member features</Text>
+              <View style={[styles.editChip, { backgroundColor: colors.chip }]}>
+                <Ionicons name="log-in-outline" size={12} color={colors.accent} />
+                <Text style={[styles.editText, { color: colors.accent }]}>Sign in</Text>
               </View>
             </View>
           </Pressable>
@@ -120,8 +124,8 @@ export default function Sidebar({ navigation }) {
           <Row icon="settings-outline" label="App settings" onPress={() => go('/settings')} />
         </ScrollView>
 
-        <View style={styles.footer}>
-          <View style={styles.modes}>
+        <View style={[styles.footer, { borderColor: colors.border }]}>
+          <View style={[styles.modes, { backgroundColor: colors.surfaceAlt }]}>
             {MODES.map((m) => {
               const on = mode === m.id;
               return (
@@ -131,20 +135,20 @@ export default function Sidebar({ navigation }) {
                     tap();
                     setMode(m.id);
                   }}
-                  style={[styles.mode, on && styles.modeOn]}
+                  style={[styles.mode, on && { backgroundColor: colors.surface, boxShadow: '0px 2px 8px rgba(0,88,143,0.18)' }]}
                   accessibilityRole="button"
                   accessibilityLabel={`${m.label} theme`}
                 >
-                  <Ionicons name={m.icon} size={15} color={on ? brand.deep : 'rgba(255,255,255,0.7)'} />
-                  <Text style={[styles.modeText, on && { color: brand.deep }]}>{m.label}</Text>
+                  <Ionicons name={m.icon} size={15} color={on ? colors.primary : colors.muted} />
+                  <Text style={[styles.modeText, { color: on ? colors.text : colors.textSoft }]}>{m.label}</Text>
                 </Pressable>
               );
             })}
           </View>
           <View style={styles.socials}>
             {socials.map((s) => (
-              <Pressable key={s.id} onPress={() => open(s.url)} hitSlop={8} style={styles.social} accessibilityLabel={s.id}>
-                <Ionicons name={s.icon} size={18} color="#fff" />
+              <Pressable key={s.id} onPress={() => open(s.url)} hitSlop={8} style={[styles.social, { backgroundColor: colors.chip }]} accessibilityLabel={s.id}>
+                <Ionicons name={s.icon} size={18} color={colors.primary} />
               </Pressable>
             ))}
           </View>
@@ -172,10 +176,10 @@ export default function Sidebar({ navigation }) {
               }
             />
           )}
-          <Text style={styles.version}>PhysioZine v{Constants.expoConfig?.version ?? '1.0.0'}</Text>
+          <Text style={[styles.version, { color: colors.muted }]}>PhysioZine v{Constants.expoConfig?.version ?? '1.0.0'}</Text>
         </View>
       </SafeAreaView>
-    </LinearGradient>
+    </View>
   );
 }
 
@@ -198,7 +202,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  name: { fontFamily: fonts.extrabold, fontSize: 18, color: '#fff' },
+  name: { fontFamily: fonts.extrabold, textTransform: 'uppercase', fontSize: 24, color: '#fff' },
   email: { fontFamily: fonts.regular, fontSize: 12, color: brand.primaryLight, marginTop: 2, opacity: 0.85 },
   editChip: {
     flexDirection: 'row',

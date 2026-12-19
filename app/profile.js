@@ -5,8 +5,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import Mesh from '../components/Mesh';
 import Avatar from '../components/Avatar';
-import { brand, glow } from '../constants/theme';
+import { brand, glow, gradients } from '../constants/theme';
 import { success, tap } from '../hooks/useHaptics';
 import { useProfile } from '../hooks/useProfile';
 import { useTheme } from '../hooks/useTheme';
@@ -47,11 +48,12 @@ export default function ProfileScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior="padding">
+      <Mesh />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <View style={styles.avatarWrap}>
-          <Avatar uri={avatar} initials={initials} size={128} />
+          <LinearGradient colors={gradients.aurora} style={{ padding: 4, borderRadius: 70 }}><View style={{ borderRadius: 66, borderWidth: 3, borderColor: colors.background, overflow: 'hidden' }}><Avatar uri={avatar} initials={initials} size={120} /></View></LinearGradient>
           <Pressable onPress={pickPhoto} style={[styles.camera, glow]} accessibilityLabel="Change photo">
-            <LinearGradient colors={[brand.primary, brand.primaryDark]} style={styles.cameraFill}>
+            <LinearGradient colors={gradients.aurora} style={styles.cameraFill}>
               <Ionicons name="camera" size={18} color="#fff" />
             </LinearGradient>
           </Pressable>
@@ -82,7 +84,7 @@ export default function ProfileScreen() {
         )}
 
         <Pressable onPress={save} disabled={busy} style={{ marginTop: 28 }}>
-          <LinearGradient colors={[brand.primary, brand.primaryDark]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.save, glow]}>
+          <LinearGradient colors={gradients.aurora} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.save, glow]}>
             <Text style={{ color: '#fff', fontFamily: fonts.bold, fontSize: 15 }}>{busy ? 'Saving...' : 'Save changes'}</Text>
           </LinearGradient>
         </Pressable>
@@ -98,6 +100,6 @@ const styles = StyleSheet.create({
   cameraFill: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   photoActions: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 14, marginBottom: 12 },
   label: { fontSize: 11, letterSpacing: 1.6, marginTop: 22, marginBottom: 8, marginLeft: 4 },
-  input: { height: 54, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, fontSize: 15 },
+  input: { height: 54, borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 18, fontSize: 15 },
   save: { height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
 });

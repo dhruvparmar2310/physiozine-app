@@ -4,7 +4,8 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { brand, glow } from '../constants/theme';
+import Mesh from './Mesh';
+import { brand, glow, display, gradients } from '../constants/theme';
 import { success, warning } from '../hooks/useHaptics';
 import { useTheme } from '../hooks/useTheme';
 import { authenticateBiometric, logOut, useUser } from '../services/authService';
@@ -47,120 +48,52 @@ export default function BiometricLockGate() {
 
   return (
     <View style={[styles.overlay, { backgroundColor: colors.background }]}>
-      <LinearGradient
-        colors={[brand.ink, brand.deep, brand.primaryDark]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.card}
-      >
-        <View style={styles.badge}>
-          <Ionicons name="finger-print" size={38} color={brand.primaryLight} />
+      <Mesh height={520} />
+      <View style={styles.center}>
+        <View style={styles.halo2}>
+          <View style={styles.halo1}>
+            <LinearGradient colors={gradients.aurora} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.fp, glow]}>
+              <Ionicons name="finger-print" size={46} color="#fff" />
+            </LinearGradient>
+          </View>
         </View>
-        <Text style={[styles.title, { fontFamily: fonts.extrabold }]}>Fingerprint Lock Active</Text>
-        <Text style={[styles.sub, { fontFamily: fonts.medium }]}>
-          Confirm your fingerprint to unlock your PhysioZine, IJOPT & IJMAHP member workspace.
+        <Text style={[styles.title, { color: colors.text }]}>Fingerprint Lock Active</Text>
+        <Text style={[styles.sub, { fontFamily: fonts.medium, color: colors.muted }]}>
+          Unlock to continue to your PhysioZine, IJOPT & IJMAHP member workspace.
         </Text>
 
-        {!!statusMsg && (
-          <Text style={[styles.err, { fontFamily: fonts.semibold }]}>{statusMsg}</Text>
-        )}
+        {!!statusMsg && <Text style={[styles.err, { fontFamily: fonts.semibold, color: colors.danger }]}>{statusMsg}</Text>}
 
         <Pressable onPress={triggerPrompt} disabled={checking} style={styles.primaryWrap}>
-          <LinearGradient
-            colors={[brand.primary, brand.primaryDark]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={[styles.primaryBtn, glow]}
-          >
+          <LinearGradient colors={gradients.aurora} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.primaryBtn, glow]}>
             {checking ? (
               <ActivityIndicator color="#fff" />
             ) : (
-              <>
-                <Ionicons name="finger-print-outline" size={20} color="#fff" />
-                <Text style={[styles.primaryText, { fontFamily: fonts.bold }]}>Unlock with Fingerprint</Text>
-              </>
+              <Text style={[styles.primaryText, { fontFamily: fonts.bold }]}>Unlock with fingerprint</Text>
             )}
           </LinearGradient>
         </Pressable>
 
-        <Pressable
-          onPress={async () => {
-            await logOut();
-            router.replace('/login');
-          }}
-          style={styles.secondaryBtn}
-        >
-          <Text style={[styles.secondaryText, { fontFamily: fonts.semibold }]}>Go to login screen</Text>
+        <Pressable onPress={async () => { await logOut(); router.replace('/login'); }} style={styles.secondaryBtn}>
+          <Text style={[styles.secondaryText, { fontFamily: fonts.semibold, color: colors.accent }]}>Go to login screen</Text>
         </Pressable>
-      </LinearGradient>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    zIndex: 999,
-    justifyContent: 'center',
-    padding: 24,
-  },
-  card: {
-    borderRadius: 32,
-    padding: 28,
-    alignItems: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255,255,255,0.16)',
-  },
-  badge: {
-    width: 76,
-    height: 76,
-    borderRadius: 26,
-    backgroundColor: 'rgba(112,241,252,0.14)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 18,
-  },
-  title: {
-    fontSize: 22,
-    color: '#fff',
-    textAlign: 'center',
-  },
-  sub: {
-    fontSize: 13,
-    lineHeight: 20,
-    color: brand.primaryLight,
-    textAlign: 'center',
-    marginTop: 8,
-    opacity: 0.9,
-  },
-  err: {
-    fontSize: 12.5,
-    color: '#FF9B94',
-    textAlign: 'center',
-    marginTop: 12,
-  },
-  primaryWrap: {
-    width: '100%',
-    marginTop: 22,
-  },
-  primaryBtn: {
-    height: 52,
-    borderRadius: 26,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  primaryText: {
-    color: '#fff',
-    fontSize: 15,
-  },
-  secondaryBtn: {
-    marginTop: 16,
-    paddingVertical: 8,
-  },
-  secondaryText: {
-    color: 'rgba(255,255,255,0.75)',
-    fontSize: 13,
-  },
+  overlay: { ...StyleSheet.absoluteFillObject, zIndex: 999, justifyContent: 'center', padding: 28 },
+  center: { alignItems: 'center' },
+  halo2: { width: 170, height: 170, borderRadius: 85, backgroundColor: 'rgba(26,123,255,0.08)', alignItems: 'center', justifyContent: 'center' },
+  halo1: { width: 130, height: 130, borderRadius: 65, backgroundColor: 'rgba(26,123,255,0.14)', alignItems: 'center', justifyContent: 'center' },
+  fp: { width: 92, height: 92, borderRadius: 46, alignItems: 'center', justifyContent: 'center' },
+  title: { ...display(40), textAlign: 'center', marginTop: 28 },
+  sub: { fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 8, marginBottom: 18, maxWidth: 280 },
+  err: { fontSize: 13, textAlign: 'center', marginBottom: 12 },
+  primaryWrap: { alignSelf: 'stretch', marginTop: 6 },
+  primaryBtn: { height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
+  primaryText: { color: '#fff', fontSize: 15 },
+  secondaryBtn: { paddingVertical: 16 },
+  secondaryText: { fontSize: 13 },
 });

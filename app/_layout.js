@@ -1,11 +1,11 @@
+import { BigShouldersDisplay_900Black } from '@expo-google-fonts/big-shoulders-display';
 import {
-  Montserrat_400Regular,
-  Montserrat_500Medium,
-  Montserrat_600SemiBold,
-  Montserrat_700Bold,
-  Montserrat_800ExtraBold,
-  useFonts,
-} from '@expo-google-fonts/montserrat';
+  InterTight_400Regular,
+  InterTight_500Medium,
+  InterTight_600SemiBold,
+  InterTight_700Bold,
+} from '@expo-google-fonts/inter-tight';
+import { useFonts } from 'expo-font';
 import { router, Stack, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -21,11 +21,11 @@ import { hydrate, useAppStore } from '../store/appStore';
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
-    Montserrat_400Regular,
-    Montserrat_500Medium,
-    Montserrat_600SemiBold,
-    Montserrat_700Bold,
-    Montserrat_800ExtraBold,
+    InterTight_400Regular,
+    InterTight_500Medium,
+    InterTight_600SemiBold,
+    InterTight_700Bold,
+    BigShouldersDisplay_900Black,
   });
   const { hydrated } = useAppStore();
   const { colors, fonts, isDark } = useTheme();
@@ -88,6 +88,7 @@ export default function RootLayout() {
           headerTintColor: colors.text,
           headerStyle: { backgroundColor: colors.background },
           headerTitleStyle: { fontFamily: fonts.bold, fontSize: 17 },
+          headerTransparent: false,
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colors.background },

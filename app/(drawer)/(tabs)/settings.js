@@ -4,8 +4,9 @@ import { router } from 'expo-router';
 import { Alert, Linking, Pressable, ScrollView, Share, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import Mesh from '../../../components/Mesh';
 import Avatar from '../../../components/Avatar';
-import { DOCK_SPACE } from '../../../constants/theme';
+import { DOCK_SPACE, display } from '../../../constants/theme';
 import { links, SITE, socials } from '../../../data/site';
 import { success, tap } from '../../../hooks/useHaptics';
 import { useProfile } from '../../../hooks/useProfile';
@@ -102,8 +103,10 @@ export default function SettingsScreen() {
   };
 
   return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Mesh />
     <ScrollView
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={{ flex: 1 }}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{
         paddingTop: insets.top + 14,
@@ -125,7 +128,7 @@ export default function SettingsScreen() {
           </View>
         )}
         <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: fonts.extrabold, fontSize: 17, color: colors.text }} numberOfLines={1}>
+          <Text style={{ fontFamily: fonts.extrabold, textTransform: 'uppercase', fontSize: 23, color: colors.text }} numberOfLines={1}>
             {isMember ? name : 'Guest mode'}
           </Text>
           <Text style={{ fontFamily: fonts.regular, fontSize: 12, color: colors.muted, marginTop: 2 }} numberOfLines={1}>
@@ -136,26 +139,14 @@ export default function SettingsScreen() {
       </Pressable>
 
       <Section title="APPEARANCE">
-        <View style={styles.themes}>
+        <View style={[styles.seg, { backgroundColor: colors.surfaceAlt }]}>
           {THEMES.map((t) => {
             const on = mode === t.id;
             return (
-              <Pressable
-                key={t.id}
-                onPress={() => {
-                  tap();
-                  setMode(t.id);
-                }}
-                style={[
-                  styles.theme,
-                  { borderColor: on ? colors.primary : colors.border, backgroundColor: on ? colors.chip : 'transparent' },
-                ]}
-              >
-                <Ionicons name={t.icon} size={22} color={on ? colors.primary : colors.muted} />
-                <Text style={{ fontFamily: fonts.semibold, fontSize: 12, color: on ? colors.primary : colors.textSoft, marginTop: 6 }}>
-                  {t.label}
-                </Text>
-                {on && <Ionicons name="checkmark-circle" size={16} color={colors.primary} style={styles.tick} />}
+              <Pressable key={t.id} onPress={() => { tap(); setMode(t.id); }}
+                style={[styles.segItem, on && { backgroundColor: colors.surface, boxShadow: '0px 2px 8px rgba(0,88,143,0.18)' }]}>
+                <Ionicons name={t.icon} size={15} color={on ? colors.primary : colors.muted} />
+                <Text style={{ fontFamily: fonts.semibold, fontSize: 12.5, color: on ? colors.text : colors.textSoft }}>{t.label}</Text>
               </Pressable>
             );
           })}
@@ -292,17 +283,20 @@ export default function SettingsScreen() {
         © 2026 PhysioZine · Made with care in Ahmedabad, India
       </Text>
     </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  title: { fontSize: 30, letterSpacing: -0.6, marginBottom: 18 },
+  title: { ...display(44), marginBottom: 18 },
   profile: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth },
   guestAvatar: { width: 64, height: 64, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  sectionTitle: { fontSize: 11, letterSpacing: 1.6, marginBottom: 8, marginLeft: 6 },
-  card: { borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  sectionTitle: { fontSize: 10.5, letterSpacing: 1.2, marginBottom: 8, marginLeft: 6 },
+  card: { borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12, minHeight: 56 },
   itemIcon: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  seg: { flexDirection: 'row', margin: 8, padding: 3, borderRadius: 14, gap: 2 },
+  segItem: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 9, borderRadius: 11 },
   themes: { flexDirection: 'row', gap: 10, padding: 12 },
   theme: { flex: 1, alignItems: 'center', paddingVertical: 16, borderRadius: 18, borderWidth: 1.5 },
   tick: { position: 'absolute', top: 6, right: 6 },

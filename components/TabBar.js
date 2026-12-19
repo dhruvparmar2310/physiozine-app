@@ -6,7 +6,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { brand, glow } from '../constants/theme';
+import { gradients, glow } from '../constants/theme';
 import { tap } from '../hooks/useHaptics';
 import { useTheme } from '../hooks/useTheme';
 
@@ -25,16 +25,19 @@ export default function TabBar({ state, descriptors }) {
   return (
     <View style={[styles.wrap, { bottom: Math.max(bottom, 12) }]} pointerEvents="box-none">
       <View style={[styles.shadow, shadow]}>
-        <View style={[styles.dock, { borderColor: colors.border }]}>
+        <View style={[styles.dock, { borderColor: colors.glassBorder }]}>
           {Platform.OS === 'ios' ? (
-            <BlurView intensity={70} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
+            <BlurView intensity={80} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
           ) : null}
           <View
+            pointerEvents="none"
             style={[
               StyleSheet.absoluteFill,
-              { backgroundColor: isDark ? 'rgba(11,29,43,0.88)' : 'rgba(255,255,255,0.90)' },
+              { backgroundColor: Platform.OS === 'ios' ? colors.glass : isDark ? 'rgba(14,29,54,0.94)' : 'rgba(255,255,255,0.94)' },
             ]}
           />
+          {/* iOS-style specular highlight along the top edge */}
+          <View pointerEvents="none" style={[styles.highlight, { backgroundColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.9)' }]} />
           {state.routes.map((route, i) => {
             const active = state.index === i;
             const iconName = icons[route.name] ?? 'ellipse';
@@ -61,7 +64,7 @@ export default function TabBar({ state, descriptors }) {
                 >
                   {active ? (
                     <LinearGradient
-                      colors={[brand.primary, brand.primaryDark]}
+                      colors={gradients.aurora}
                       start={{ x: 0, y: 0 }}
                       end={{ x: 1, y: 1 }}
                       style={[styles.pill, glow]}
@@ -103,6 +106,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: StyleSheet.hairlineWidth,
   },
+  highlight: { position: 'absolute', top: 0, left: 24, right: 24, height: 1 },
   hit: { height: 52, justifyContent: 'center' },
   pill: {
     height: 50,

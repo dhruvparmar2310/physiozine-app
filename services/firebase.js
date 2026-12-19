@@ -4,7 +4,7 @@ import { getAuth, getReactNativePersistence, initializeAuth } from 'firebase/aut
 import { Platform } from 'react-native';
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyDJ_VgeAUct7OHXkFiV4RsZngIeAwvALeE",
   authDomain: "physiozine-2f6ea.firebaseapp.com",
   projectId: "physiozine-2f6ea",
   storageBucket: "physiozine-2f6ea.firebasestorage.app",

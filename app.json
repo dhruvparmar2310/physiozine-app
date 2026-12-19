@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "PhysioZine",
+    "slug": "physiozine-app",
+    "scheme": "physiozine",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#050c1a"
+    },
+    "ios": {
+      "bundleIdentifier": "in.co.physiozine.app",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "in.co.physiozine.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#050c1a"
+      },
+      "permissions": ["USE_BIOMETRIC", "USE_FINGERPRINT"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      ["expo-local-authentication", { "faceIDPermission": "Allow PhysioZine to use Face ID to unlock your member workspace." }],
+      ["expo-image-picker", { "photosPermission": "Allow PhysioZine to access your photos so you can set a profile picture." }]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

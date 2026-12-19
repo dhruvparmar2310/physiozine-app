@@ -14,7 +14,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { brand, glow } from '../constants/theme';
+import Mesh from '../components/Mesh';
+import { brand, display, glow, gradients } from '../constants/theme';
 import { success, tap } from '../hooks/useHaptics';
 import { useTheme } from '../hooks/useTheme';
 import {
@@ -135,30 +136,25 @@ export default function LoginScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior="padding">
+      <Mesh />
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <LinearGradient
-          colors={[brand.ink, brand.deep, brand.primaryDark, brand.primary]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[styles.header, { paddingTop: insets.top + 28 }]}
-        >
-          <View style={styles.orb} />
-          <View style={styles.logo}>
-            <Ionicons name="medical" size={28} color={brand.primaryDark} />
-          </View>
-          <Text style={{ fontFamily: fonts.extrabold, fontSize: 28, color: '#fff', marginTop: 18, letterSpacing: -0.5 }}>
+        <View style={[styles.header, { paddingTop: insets.top + 48 }]}>
+          <LinearGradient colors={gradients.aurora} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.logo, glow]}>
+            <Ionicons name="medical" size={32} color="#fff" />
+          </LinearGradient>
+          <Text style={{ ...display(46), color: colors.text, marginTop: 20, textAlign: 'center' }}>
             {isNew ? 'Join PhysioZine' : 'Welcome back'}
           </Text>
-          <Text style={{ fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: brand.primaryLight, marginTop: 6 }}>
+          <Text style={{ fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: colors.muted, marginTop: 6, textAlign: 'center' }}>
             {isNew
               ? 'Create an account to unlock member & journal tools.'
-              : 'Sign in with password or fingerprint for full member access.'}
+              : 'Sign in to unlock member features'}
           </Text>
-        </LinearGradient>
+        </View>
 
         <View style={styles.form}>
           <Field
@@ -191,9 +187,15 @@ export default function LoginScreen() {
             </Text>
           )}
 
+          {!isNew && (
+            <Pressable onPress={reset} style={{ alignSelf: 'flex-end' }}>
+              <Text style={{ color: colors.primary, fontFamily: fonts.semibold, fontSize: 13 }}>Forgot password?</Text>
+            </Pressable>
+          )}
+
           <Pressable onPress={submit} disabled={busy || bioBusy} style={{ marginTop: 6 }}>
             <LinearGradient
-              colors={[brand.primary, brand.primaryDark]}
+              colors={gradients.aurora}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={[styles.button, glow]}
@@ -220,18 +222,13 @@ export default function LoginScreen() {
                 <>
                   <Ionicons name="finger-print" size={21} color={colors.primary} />
                   <Text style={{ color: colors.text, fontFamily: fonts.bold, fontSize: 14.5 }}>
-                    Sign in with Fingerprint
+                    Use fingerprint
                   </Text>
                 </>
               )}
             </Pressable>
           )}
 
-          {!isNew && (
-            <Pressable onPress={reset} style={styles.link}>
-              <Text style={{ color: colors.primary, fontFamily: fonts.semibold, fontSize: 13 }}>Forgot password?</Text>
-            </Pressable>
-          )}
 
           <Pressable
             onPress={() => {
@@ -260,30 +257,8 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    paddingHorizontal: 28,
-    paddingBottom: 44,
-    borderBottomLeftRadius: 40,
-    borderBottomRightRadius: 40,
-    overflow: 'hidden',
-  },
-  orb: {
-    position: 'absolute',
-    top: -60,
-    right: -50,
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: 'rgba(112,241,252,0.16)',
-  },
-  logo: {
-    width: 60,
-    height: 60,
-    borderRadius: 20,
-    backgroundColor: brand.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  header: { paddingHorizontal: 28, paddingBottom: 28, alignItems: 'center' },
+  logo: { width: 68, height: 68, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   form: { padding: 24, gap: 14 },
   field: {
     flexDirection: 'row',
@@ -291,7 +266,7 @@ const styles = StyleSheet.create({
     gap: 12,
     height: 56,
     paddingHorizontal: 18,
-    borderRadius: 20,
+    borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth,
   },
   button: { height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },

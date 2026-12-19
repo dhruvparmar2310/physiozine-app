@@ -10,7 +10,8 @@ import Avatar from '../../../components/Avatar';
 import BookmarkButton from '../../../components/BookmarkButton';
 import { openContent } from '../../../components/ContentRow';
 import SectionHeader from '../../../components/SectionHeader';
-import { brand, DOCK_SPACE, glow } from '../../../constants/theme';
+import Glass from '../../../components/Glass';
+import { brand, display, DOCK_SPACE, glow, gradients } from '../../../constants/theme';
 import { announcements, highlights, institutions, journals, links, SITE, stats } from '../../../data/site';
 import { tap } from '../../../hooks/useHaptics';
 import { useProfile } from '../../../hooks/useProfile';
@@ -35,81 +36,77 @@ export default function HomeScreen() {
   const { recents } = useAppStore();
   const recentItems = findMany(recents).slice(0, 8);
 
+  // Magazines, webinars, board and journals already have their own sections below.
   const quick = [
-    { id: 'mag', icon: 'book', label: 'Magazines', onPress: () => router.push('/magazines') },
-    { id: 'web', icon: 'videocam', label: 'Webinars', onPress: () => router.navigate({ pathname: '/explore', params: { category: 'Webinars' } }) },
-    { id: 'board', icon: 'people', label: 'Board', onPress: () => router.push('/board') },
     { id: 'saved', icon: 'bookmark', label: 'Saved', onPress: () => router.navigate('/saved') },
-    { id: 'ijopt', icon: 'flask', label: 'IJOPT', onPress: () => openUrl(journals[0].url) },
-    { id: 'ijmahp', icon: 'medkit', label: 'IJMAHP', onPress: () => openUrl(journals[1].url) },
     { id: 'conf', icon: 'mic', label: 'Conferences', onPress: () => openUrl(links.conferences) },
     { id: 'sub', icon: 'notifications', label: 'Subscribe', onPress: () => openUrl(links.subscribe) },
   ];
 
+
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: colors.background }} showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ paddingBottom: DOCK_SPACE + insets.bottom }}>
-      {/* HERO */}
-      <LinearGradient colors={[brand.ink, brand.deep, brand.primaryDark, brand.primary]} locations={[0, 0.35, 0.75, 1]}
-        start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.hero, { paddingTop: insets.top + 12 }]}>
-        <View style={styles.orbA} pointerEvents="none" />
-        <View style={styles.orbB} pointerEvents="none" />
-
-        <Animated.View entering={FadeInDown.duration(500)} style={styles.topRow}>
-          {isMember ? (
-            <>
-              <Pressable onPress={() => { tap(); router.push('/profile'); }} accessibilityLabel="Your profile">
-                <Avatar uri={avatar} initials={initials} size={50} />
-              </Pressable>
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.hello, { fontFamily: fonts.medium }]}>{greeting()}</Text>
-                <Text style={[styles.heroName, { fontFamily: fonts.extrabold }]} numberOfLines={1}>
-                  {name ? name.split(' ')[0] : 'Member'}
-                </Text>
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      {/* aurora mesh glow behind the header */}
+      <LinearGradient pointerEvents="none" colors={[colors.meshTop, colors.meshBottom]} style={styles.mesh} />
+      <View pointerEvents="none" style={[styles.orbA, { backgroundColor: isDark ? 'rgba(110,231,255,0.10)' : 'rgba(110,231,255,0.28)' }]} />
+    <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}
+      contentContainerStyle={{ paddingBottom: DOCK_SPACE + insets.bottom, paddingTop: insets.top + 12 }}>
+      {/* HEADER */}
+      <Animated.View entering={FadeInDown.duration(450)} style={styles.topRow}>
+        {isMember ? (
+          <Pressable onPress={() => { tap(); router.push('/profile'); }} accessibilityLabel="Your profile">
+            <LinearGradient colors={gradients.aurora} style={styles.avRing}>
+              <View style={{ borderRadius: 25, borderWidth: 2, borderColor: colors.background, overflow: 'hidden' }}>
+                <Avatar uri={avatar} initials={initials} size={46} />
               </View>
-            </>
-          ) : (
-            <>
-              <View style={styles.brandMark}>
-                <Ionicons name="medical" size={24} color={brand.primaryDark} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.hello, { fontFamily: fonts.medium }]}>{greeting()}</Text>
-                <Text style={[styles.heroName, { fontFamily: fonts.extrabold }]} numberOfLines={1}>
-                  PhysioZine
-                </Text>
-              </View>
-            </>
-          )}
-          <Pressable style={styles.glassBtn} onPress={() => { tap(); navigation.dispatch({ type: 'OPEN_DRAWER' }); }} accessibilityLabel="Menu">
-            <Ionicons name="menu" size={22} color="#fff" />
+            </LinearGradient>
           </Pressable>
-        </Animated.View>
+        ) : (
+          <LinearGradient colors={gradients.aurora} style={styles.brandMark}>
+            <Ionicons name="medical" size={22} color="#fff" />
+          </LinearGradient>
+        )}
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontFamily: fonts.medium, fontSize: 12, color: colors.muted }}>{greeting()}</Text>
+          <Text style={{ ...display(26), color: colors.text }} numberOfLines={1}>
+            {isMember ? (name ? name.split(' ')[0] : 'Member') : 'PhysioZine'}
+          </Text>
+        </View>
+        <Pressable onPress={() => { tap(); navigation.dispatch({ type: 'OPEN_DRAWER' }); }} accessibilityLabel="Menu">
+          <Glass style={styles.glassBtn} intensity={40}>
+            <Ionicons name="menu" size={20} color={colors.text} />
+          </Glass>
+        </Pressable>
+      </Animated.View>
 
-        <Animated.Text entering={FadeInDown.delay(80).duration(500)} style={[styles.headline, { fontFamily: fonts.extrabold }]}>
-          Where clinical science meets <Text style={{ color: brand.accent }}>modern physiotherapy.</Text>
-        </Animated.Text>
+      <Animated.Text entering={FadeInDown.delay(60).duration(450)} style={[styles.bigTitle, { color: colors.text }]}>
+        Latest{'\n'}edition
+      </Animated.Text>
 
-        <Animated.View entering={FadeInDown.delay(140).duration(500)}>
-          <Pressable style={styles.search} onPress={() => router.navigate('/explore')} accessibilityRole="search">
-            <Ionicons name="search" size={18} color="rgba(255,255,255,0.8)" />
-            <Text style={[styles.searchText, { fontFamily: fonts.medium }]}>Search issues, webinars, experts</Text>
-          </Pressable>
-        </Animated.View>
+      <Animated.View entering={FadeInDown.delay(120).duration(450)} style={{ paddingHorizontal: 20 }}>
+        <Pressable onPress={() => router.navigate('/explore')} accessibilityRole="search">
+          <Glass style={styles.search} intensity={40}>
+            <Ionicons name="search" size={17} color={colors.muted} />
+            <Text style={{ fontFamily: fonts.medium, fontSize: 13.5, color: colors.muted }}>Search issues, webinars, experts</Text>
+          </Glass>
+        </Pressable>
+      </Animated.View>
 
-        {/* Featured latest issue */}
-        <Animated.View entering={FadeInDown.delay(220).duration(600)}>
-          <Pressable onPress={() => { tap(); openContent(latest); }} style={styles.featured}>
-            <View style={[styles.coverShadow, { transform: [{ rotate: '-4deg' }] }]}>
+      {/* Featured latest issue card */}
+      <Animated.View entering={FadeInDown.delay(200).duration(550)} style={[styles.featuredWrap, glow]}>
+        <Pressable onPress={() => { tap(); openContent(latest); }}>
+          <LinearGradient colors={gradients.featured} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.featured}>
+            <View style={styles.orbB} pointerEvents="none" />
+            <View style={styles.coverShadow}>
               <Image source={latest.image} style={styles.featuredCover} contentFit="cover" transition={300} />
             </View>
             <View style={{ flex: 1, gap: 8 }}>
               <View style={styles.liveChip}>
                 <View style={styles.dot} />
-                <Text style={[styles.liveText, { fontFamily: fonts.bold }]}>LATEST ISSUE</Text>
+                <Text style={[styles.liveText, { fontFamily: fonts.bold }]}>New · Open access</Text>
               </View>
-              <Text style={[styles.featuredTitle, { fontFamily: fonts.extrabold }]}>{latest.title}</Text>
-              <Text style={[styles.featuredMeta, { fontFamily: fonts.medium }]}>Peer-reviewed · DOI indexed · Open access</Text>
+              <Text style={styles.featuredTitle} numberOfLines={3}>{latest.title}</Text>
+              <Text style={[styles.featuredMeta, { fontFamily: fonts.medium }]}>Peer-reviewed · DOI indexed</Text>
               <View style={styles.featuredActions}>
                 <View style={styles.readBtn}>
                   <Text style={[styles.readText, { fontFamily: fonts.bold }]}>Read now</Text>
@@ -118,22 +115,22 @@ export default function HomeScreen() {
                 <BookmarkButton id={latest.id} onDark size={24} />
               </View>
             </View>
-          </Pressable>
-        </Animated.View>
-      </LinearGradient>
+          </LinearGradient>
+        </Pressable>
+      </Animated.View>
 
-      {/* STATS (overlaps the hero) */}
-      <Animated.View entering={FadeInDown.delay(300).duration(500)}
-        style={[styles.stats, shadow, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        {stats.map((s, i) => (
-          <View key={s.id} style={[styles.stat, i > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderColor: colors.border }]}>
-            <Text style={{ fontFamily: fonts.extrabold, fontSize: 22, color: colors.primary }}>{s.value}</Text>
-            <Text style={{ fontFamily: fonts.medium, fontSize: 11, color: colors.muted, marginTop: 2 }}>{s.label}</Text>
+      {/* STATS */}
+      <Animated.View entering={FadeInDown.delay(280).duration(500)} style={styles.stats}>
+        {stats.map((s) => (
+          <View key={s.id} style={[styles.stat, shadow, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text style={{ ...display(34), color: colors.accent }}>{s.value}</Text>
+            <Text style={{ fontFamily: fonts.medium, fontSize: 10.5, color: colors.muted, marginTop: 2 }}>{s.label}</Text>
           </View>
         ))}
       </Animated.View>
 
       {/* QUICK ACTIONS */}
+      <SectionHeader title="Quick access" />
       <View style={styles.grid}>
         {quick.map((q, i) => (
           <Animated.View key={q.id} entering={FadeInDown.delay(360 + i * 40).duration(400)} style={styles.gridItem}>
@@ -202,11 +199,11 @@ export default function HomeScreen() {
         {journals.map((j) => (
           <Pressable key={j.id} onPress={() => { tap(); openUrl(j.url); }}
             style={({ pressed }) => [styles.journal, shadow, { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.85 : 1 }]}>
-            <LinearGradient colors={[brand.primary, brand.primaryDark]} style={styles.journalIcon}>
+            <LinearGradient colors={gradients.aurora} style={styles.journalIcon}>
               <Ionicons name={j.icon} size={22} color="#fff" />
             </LinearGradient>
             <View style={{ flex: 1 }}>
-              <Text style={{ fontFamily: fonts.extrabold, fontSize: 16, color: colors.text }}>{j.short}</Text>
+              <Text style={{ ...display(22), color: colors.text }}>{j.short}</Text>
               <Text style={{ fontFamily: fonts.regular, fontSize: 12, lineHeight: 17, color: colors.muted }} numberOfLines={2}>{j.name}</Text>
             </View>
             <Ionicons name="arrow-up-outline" size={18} color={colors.primary} style={{ transform: [{ rotate: '45deg' }] }} />
@@ -237,7 +234,7 @@ export default function HomeScreen() {
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelf}>
         {boardMembers.slice(0, 10).map((m) => (
           <Pressable key={m.id} style={{ width: 92, alignItems: 'center' }} onPress={() => router.push('/board')}>
-            <LinearGradient colors={[brand.accent, brand.primary, brand.primaryDark]} style={styles.ring}>
+            <LinearGradient colors={gradients.aurora} style={styles.ring}>
               <Image source={m.image} style={[styles.avatar, { borderColor: colors.background, backgroundColor: colors.placeholder }]} contentFit="cover" transition={250} />
             </LinearGradient>
             <Text style={{ fontFamily: fonts.semibold, fontSize: 11.5, color: colors.text, textAlign: 'center', marginTop: 8 }} numberOfLines={2}>{m.title}</Text>
@@ -269,9 +266,9 @@ export default function HomeScreen() {
 
       {/* CTA */}
       <Pressable onPress={() => { tap(); openUrl(links.subscribe); }} style={{ marginHorizontal: 24, marginTop: 32 }}>
-        <LinearGradient colors={[brand.deep, brand.primaryDark, brand.primary]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.cta}>
+        <LinearGradient colors={gradients.night} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.cta}>
           <View style={styles.orbB} pointerEvents="none" />
-          <Text style={{ fontFamily: fonts.extrabold, fontSize: 21, lineHeight: 28, color: '#fff' }}>Never miss an edition.</Text>
+          <Text style={{ ...display(32), color: '#fff' }}>Never miss an edition.</Text>
           <Text style={{ fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: brand.primaryLight, marginTop: 6 }}>
             Subscribe for new issues, webinars and research from India's fastest growing physiotherapy network.
           </Text>
@@ -282,36 +279,36 @@ export default function HomeScreen() {
         </LinearGradient>
       </Pressable>
     </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: { paddingHorizontal: 24, paddingBottom: 64, borderBottomLeftRadius: 38, borderBottomRightRadius: 38, overflow: 'hidden' },
-  orbA: { position: 'absolute', top: -70, right: -60, width: 230, height: 230, borderRadius: 115, backgroundColor: 'rgba(112,241,252,0.14)' },
-  orbB: { position: 'absolute', bottom: -80, left: -50, width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(0,157,254,0.22)' },
-  topRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  brandMark: { width: 50, height: 50, borderRadius: 18, backgroundColor: brand.primaryLight, alignItems: 'center', justifyContent: 'center' },
-  hello: { fontSize: 12, color: brand.primaryLight, opacity: 0.9 },
-  heroName: { fontSize: 20, color: '#fff' },
-  glassBtn: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.3)' },
-  headline: { fontSize: 27, lineHeight: 35, color: '#fff', marginTop: 24, letterSpacing: -0.5 },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 20, height: 50, paddingHorizontal: 18, borderRadius: 25, backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.3)' },
-  searchText: { fontSize: 13.5, color: 'rgba(255,255,255,0.8)' },
-  featured: { flexDirection: 'row', alignItems: 'center', gap: 18, marginTop: 22, padding: 16, borderRadius: 28, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.28)' },
-  coverShadow: { boxShadow: '0px 14px 28px rgba(0,0,0,0.45)', borderRadius: 10 },
-  featuredCover: { width: 112, aspectRatio: 0.707, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.2)' },
-  liveChip: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(112,241,252,0.18)' },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: brand.accent },
-  liveText: { fontSize: 9.5, letterSpacing: 1.4, color: brand.accent },
-  featuredTitle: { fontSize: 24, lineHeight: 29, color: '#fff', letterSpacing: -0.4 },
-  featuredMeta: { fontSize: 11, lineHeight: 16, color: brand.primaryLight, opacity: 0.9 },
+  mesh: { position: 'absolute', top: 0, left: 0, right: 0, height: 460 },
+  orbA: { position: 'absolute', top: -60, left: -70, width: 220, height: 220, borderRadius: 110 },
+  orbB: { position: 'absolute', bottom: -80, right: -50, width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(110,231,255,0.20)' },
+  topRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20 },
+  avRing: { padding: 2.5, borderRadius: 28 },
+  brandMark: { width: 50, height: 50, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  glassBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  bigTitle: { ...display(60), paddingHorizontal: 20, marginTop: 18, marginBottom: 14 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 46, paddingHorizontal: 16, borderRadius: 16 },
+  featuredWrap: { marginHorizontal: 20, marginTop: 16, borderRadius: 26 },
+  featured: { flexDirection: 'row', alignItems: 'center', gap: 16, padding: 16, borderRadius: 26, overflow: 'hidden' },
+  coverShadow: { boxShadow: '0px 12px 24px rgba(0,0,0,0.4)', borderRadius: 10 },
+  featuredCover: { width: 100, aspectRatio: 0.707, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.2)' },
+  liveChip: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.2)' },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#fff' },
+  liveText: { fontSize: 10, color: '#fff' },
+  featuredTitle: { ...display(30), color: '#fff' },
+  featuredMeta: { fontSize: 11, color: '#fff', opacity: 0.85 },
   featuredActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
-  readBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10, ...glow },
+  readBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#fff', borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10 },
   readText: { color: brand.primaryDark, fontSize: 13 },
-  stats: { flexDirection: 'row', marginHorizontal: 24, marginTop: -36, borderRadius: 24, borderWidth: StyleSheet.hairlineWidth, paddingVertical: 16 },
-  stat: { flex: 1, alignItems: 'center' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, marginTop: 22, rowGap: 16 },
-  gridItem: { width: '25%', alignItems: 'center' },
+  stats: { flexDirection: 'row', gap: 10, marginHorizontal: 20, marginTop: 14 },
+  stat: { flex: 1, padding: 14, borderRadius: 20, borderWidth: StyleSheet.hairlineWidth },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, marginTop: 8, rowGap: 16 },
+  gridItem: { width: '33.33%', alignItems: 'center' },
   tile: { width: 62, height: 62, alignItems: 'center', justifyContent: 'center', borderWidth: StyleSheet.hairlineWidth },
   shelf: { gap: 16, paddingHorizontal: 24, paddingVertical: 14 },
   recent: { width: 230, flexDirection: 'row', gap: 12, padding: 10, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center' },
