@@ -11,6 +11,7 @@ import { links, SITE, socials } from '../../../data/site';
 import { success, tap } from '../../../hooks/useHaptics';
 import { useProfile } from '../../../hooks/useProfile';
 import { useTheme } from '../../../hooks/useTheme';
+import { AUTH_ENABLED } from '../../../constants/features';
 import { authenticateBiometric, canUseBiometrics, logOut, resetPassword } from '../../../services/authService';
 import { setAppUnlocked, setState, useAppStore } from '../../../store/appStore';
 
@@ -116,6 +117,7 @@ export default function SettingsScreen() {
     >
       <Text style={[styles.title, { color: colors.text, fontFamily: fonts.extrabold }]}>Settings</Text>
 
+      {AUTH_ENABLED && (
       <Pressable
         onPress={() => router.push(isMember ? '/profile' : '/login')}
         style={[styles.profile, shadow, { backgroundColor: colors.surface, borderColor: colors.border }]}
@@ -137,6 +139,7 @@ export default function SettingsScreen() {
         </View>
         <Ionicons name="chevron-forward" size={18} color={colors.muted} />
       </Pressable>
+      )}
 
       <Section title="APPEARANCE">
         <View style={[styles.seg, { backgroundColor: colors.surfaceAlt }]}>
@@ -193,6 +196,7 @@ export default function SettingsScreen() {
         />
       </Section>
 
+      {AUTH_ENABLED && (
       <Section title="SECURITY & BIOMETRICS">
         <Item
           icon="finger-print-outline"
@@ -209,6 +213,7 @@ export default function SettingsScreen() {
           }
         />
       </Section>
+      )}
 
       <Section title="YOUR LIBRARY">
         <Item icon="bookmark-outline" label="Saved items" value={`${saved.length}`} onPress={() => router.navigate('/saved')} />
@@ -221,6 +226,7 @@ export default function SettingsScreen() {
         />
       </Section>
 
+      {AUTH_ENABLED && (
       <Section title="ACCOUNT">
         {isGuest ? (
           <Item icon="log-in-outline" label="Sign in or create account" onPress={() => router.push('/login')} last />
@@ -252,6 +258,7 @@ export default function SettingsScreen() {
           </>
         )}
       </Section>
+      )}
 
       <Section title="SUPPORT & COMMUNITY">
         <Item icon="star-outline" label="Rate us on Google" onPress={() => open(links.review)} />

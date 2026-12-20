@@ -29,7 +29,11 @@
         "monochromeImage": "./assets/android-icon-monochrome.png",
         "backgroundColor": "#050c1a"
       },
-      "permissions": ["USE_BIOMETRIC", "USE_FINGERPRINT"]
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -39,11 +43,32 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      ["expo-local-authentication", { "faceIDPermission": "Allow PhysioZine to use Face ID to unlock your member workspace." }],
-      ["expo-image-picker", { "photosPermission": "Allow PhysioZine to access your photos so you can set a profile picture." }]
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow PhysioZine to use Face ID to unlock your member workspace."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow PhysioZine to access your photos so you can set a profile picture."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "73545fe7-295f-456f-b4dc-21cb12588b63"
+      }
+    },
+    "owner": "dhan.parmar"
   }
 }

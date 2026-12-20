@@ -10,6 +10,7 @@ import { journals, links, socials } from '../data/site';
 import { tap } from '../hooks/useHaptics';
 import { useProfile } from '../hooks/useProfile';
 import { useTheme } from '../hooks/useTheme';
+import { AUTH_ENABLED } from '../constants/features';
 import { logOut } from '../services/authService';
 import Avatar from './Avatar';
 
@@ -66,7 +67,7 @@ export default function Sidebar({ navigation }) {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <Mesh height={360} />
       <SafeAreaView style={{ flex: 1 }}>
-        {isMember ? (
+        {AUTH_ENABLED && (isMember ? (
           <Pressable style={styles.profile} onPress={() => push('/profile')} accessibilityRole="button">
             <Avatar uri={avatar} initials={initials} size={68} />
             <View style={{ flex: 1 }}>
@@ -92,7 +93,7 @@ export default function Sidebar({ navigation }) {
               </View>
             </View>
           </Pressable>
-        )}
+        ))}
 
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 12 }}>
           <Group title="DISCOVER" />
@@ -152,7 +153,7 @@ export default function Sidebar({ navigation }) {
               </Pressable>
             ))}
           </View>
-          {isGuest ? (
+          {AUTH_ENABLED && (isGuest ? (
             <Row icon="log-in-outline" label="Sign in" onPress={() => push('/login')} />
           ) : (
             <Row
@@ -175,7 +176,7 @@ export default function Sidebar({ navigation }) {
                 ])
               }
             />
-          )}
+          ))}
           <Text style={[styles.version, { color: colors.muted }]}>PhysioZine v{Constants.expoConfig?.version ?? '1.0.0'}</Text>
         </View>
       </SafeAreaView>

@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { AUTH_ENABLED } from '../constants/features';
 import BiometricLockGate from '../components/BiometricLockGate';
 import SplashOverlay from '../components/SplashOverlay';
 import { brand } from '../constants/theme';
@@ -62,6 +63,7 @@ export default function RootLayout() {
   // Ensure every app open goes Splash -> Login screen first (never directly to Home)
   useEffect(() => {
     if (!fontsLoaded || !hydrated || !splashDone) return;
+    if (!AUTH_ENABLED) return; // login flow hidden: go straight to Home
     if (routedToLoginOnLaunchRef.current) return;
 
     routedToLoginOnLaunchRef.current = true;
@@ -128,7 +130,7 @@ export default function RootLayout() {
           options={{ title: '', animation: 'slide_from_right', animationDuration: 280 }}
         />
       </Stack>
-      <BiometricLockGate />
+      {AUTH_ENABLED && <BiometricLockGate />}
       {showSplash && (
         <SplashOverlay key={splashKey} duration={1200} onFinish={handleSplashFinish} />
       )}
