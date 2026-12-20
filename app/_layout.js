@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { AUTH_ENABLED } from '../constants/features';
 import BiometricLockGate from '../components/BiometricLockGate';
 import SplashOverlay from '../components/SplashOverlay';
+import UpdateGate from '../components/UpdateGate';
 import { brand } from '../constants/theme';
 import { useTheme } from '../hooks/useTheme';
 import { logoutOnAppClose } from '../services/authService';
@@ -131,6 +132,7 @@ export default function RootLayout() {
         />
       </Stack>
       {AUTH_ENABLED && <BiometricLockGate />}
+      <UpdateGate />
       {showSplash && (
         <SplashOverlay key={splashKey} duration={1200} onFinish={handleSplashFinish} />
       )}

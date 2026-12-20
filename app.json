@@ -3,7 +3,7 @@
     "name": "PhysioZine",
     "slug": "physiozine-app",
     "scheme": "physiozine",
-    "version": "1.0.1",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -32,8 +32,7 @@
       "permissions": [
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT",
-        "android.permission.RECORD_AUDIO"
-      ]
+        "android.permission.RECORD_AUDIO", "android.permission.REQUEST_INSTALL_PACKAGES"]
     },
     "web": {
       "bundler": "metro",
