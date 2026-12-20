@@ -136,6 +136,9 @@ From the project root, run:
 
 ```bash
 eas build --platform android --profile preview
+
+or
+eas build --platform android --profile preview --clear-cache
 ```
 
 On the first build, EAS may ask to create or configure Android signing credentials. Choose the option to **generate a new Android keystore** if this app has never had a release keystore. Allow EAS to manage and securely store the credentials.
