@@ -3,7 +3,7 @@
     "name": "PhysioZine",
     "slug": "physiozine-app",
     "scheme": "physiozine",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/favicon.jpeg",
     "userInterfaceStyle": "automatic",

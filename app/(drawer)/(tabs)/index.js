@@ -85,7 +85,7 @@ export default function HomeScreen() {
       </Animated.View>
 
       <Animated.Text entering={FadeInDown.delay(60).duration(450)} style={[styles.bigTitle, { color: colors.text }]}>
-        Latest{'\n'}edition
+        Explore{'\n'}Physiozine
       </Animated.Text>
 
       <Animated.View entering={FadeInDown.delay(120).duration(450)} style={{ paddingHorizontal: 20 }}>
@@ -235,7 +235,7 @@ export default function HomeScreen() {
       </View>
 
       {/* BOARD */}
-      <SectionHeader eyebrow="The people behind it" title="Editorial board" onPress={() => router.push('/board')} />
+      {/* <SectionHeader eyebrow="The people behind it" title="Editorial board" onPress={() => router.push('/board')} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.shelf}>
         {boardMembers.slice(0, 10).map((m) => (
           <Pressable key={m.id} style={{ width: 92, alignItems: 'center' }} onPress={() => router.push('/board')}>
@@ -245,10 +245,10 @@ export default function HomeScreen() {
             <Text style={{ fontFamily: fonts.semibold, fontSize: 11.5, color: colors.text, textAlign: 'center', marginTop: 8 }} numberOfLines={2}>{m.title}</Text>
           </Pressable>
         ))}
-      </ScrollView>
+      </ScrollView> */}
 
       {/* WHY */}
-      <View style={styles.why}>
+      {/* <View style={styles.why}>
         {highlights.map((h) => (
           <View key={h.id} style={[styles.whyItem, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <Ionicons name={h.icon} size={22} color={colors.primary} />
@@ -256,7 +256,7 @@ export default function HomeScreen() {
             <Text style={{ fontFamily: fonts.regular, fontSize: 10.5, lineHeight: 15, color: colors.muted, marginTop: 2 }}>{h.text}</Text>
           </View>
         ))}
-      </View>
+      </View> */}
 
       {/* PARTNERS */}
       <SectionHeader eyebrow="Academic network" title="Trusted by leading institutes" />
