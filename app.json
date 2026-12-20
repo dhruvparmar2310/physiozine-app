@@ -3,12 +3,12 @@
     "name": "PhysioZine",
     "slug": "physiozine-app",
     "scheme": "physiozine",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/favicon.jpeg",
     "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/favicon.jpeg",
       "resizeMode": "contain",
       "backgroundColor": "#050c1a"
     },
@@ -24,9 +24,9 @@
       "package": "in.co.physiozine.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "foregroundImage": "./assets/favicon.jpeg",
+        "backgroundImage": "./assets/favicon.jpeg",
+        "monochromeImage": "./assets/favicon.jpeg",
         "backgroundColor": "#050c1a"
       },
       "permissions": [
@@ -37,7 +37,7 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.jpeg"
     },
     "plugins": [
       "expo-router",

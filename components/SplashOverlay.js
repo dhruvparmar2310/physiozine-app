@@ -30,6 +30,11 @@ export default function SplashOverlay({ duration = 1100, onFinish }) {
         <View style={styles.orb} />
         <View style={styles.mark}>
           <Ionicons name="medical" size={40} color="#fff" />
+          {/* <Image
+            source={require('../assets/favicon.jpeg')}
+            style={{ width: 50, height: 50 }}
+            contentFit="cover"
+            /> */}
         </View>
         <Text style={[styles.brandName, { fontFamily: fonts.extrabold }]}>PhysioZine</Text>
         <Text style={[styles.subBrand, { fontFamily: fonts.semibold }]}>

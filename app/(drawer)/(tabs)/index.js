@@ -48,7 +48,7 @@ export default function HomeScreen() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       {/* aurora mesh glow behind the header */}
       <LinearGradient pointerEvents="none" colors={[colors.meshTop, colors.meshBottom]} style={styles.mesh} />
-      <View pointerEvents="none" style={[styles.orbA, { backgroundColor: isDark ? 'rgba(110,231,255,0.10)' : 'rgba(110,231,255,0.28)' }]} />
+      {/* <View pointerEvents="none" style={[styles.orbA, { backgroundColor: isDark ? 'rgba(110,231,255,0.10)' : 'rgba(110,231,255,0.28)' }]} /> */}
     <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}
       contentContainerStyle={{ paddingBottom: DOCK_SPACE + insets.bottom, paddingTop: insets.top + 12 }}>
       {/* HEADER */}
@@ -63,7 +63,12 @@ export default function HomeScreen() {
           </Pressable>
         ) : (
           <LinearGradient colors={gradients.aurora} style={styles.brandMark}>
-            <Ionicons name="medical" size={22} color="#fff" />
+            {/* <Ionicons name="medical" size={22} color="#fff" /> */}
+            <Image
+              source={require('../../../assets/favicon.jpeg')}
+              style={{ width: 50, height: 50 }}
+              contentFit="cover"
+            />
           </LinearGradient>
         )}
         <View style={{ flex: 1 }}>
@@ -289,7 +294,7 @@ const styles = StyleSheet.create({
   orbB: { position: 'absolute', bottom: -80, right: -50, width: 200, height: 200, borderRadius: 100, backgroundColor: 'rgba(110,231,255,0.20)' },
   topRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20 },
   avRing: { padding: 2.5, borderRadius: 28 },
-  brandMark: { width: 50, height: 50, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  brandMark: { width: 50, height: 50, borderRadius: 18, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   glassBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   bigTitle: { ...display(60), paddingHorizontal: 20, marginTop: 18, marginBottom: 14 },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 46, paddingHorizontal: 16, borderRadius: 16 },
